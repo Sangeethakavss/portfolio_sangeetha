@@ -1,0 +1,92 @@
+{% load static %}<!doctype html>
+<html lang="en" class="scroll-smooth">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ seo.meta_title }}</title>
+<meta name="description" content="{{ seo.meta_description }}">
+<meta name="keywords" content="{{ seo.keywords }}">
+<!-- Open Graph -->
+<meta property="og:title" content="{{ seo.meta_title }}">
+<meta property="og:description" content="{{ seo.meta_description }}">
+<meta property="og:type" content="website">
+{% if seo.og_image %}<meta property="og:image" content="{{ seo.og_image.url }}">{% endif %}
+{% if site.favicon %}<link rel="icon" href="{{ site.favicon.url }}">{% endif %}
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = { theme: { extend: {
+  fontFamily: { display:['Sora','sans-serif'], body:['Manrope','sans-serif'] },
+  colors: { ink:{950:'#05080f',900:'#070b16',850:'#0a1020',800:'#0d1426'},
+            accent:{ sky:'{{ site.primary_color }}', teal:'{{ site.accent_color }}' } } } } };
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+<style>
+:root{--p:{{ site.primary_color }};--a:{{ site.accent_color }}}
+html,body{background:#05080f}
+body{font-family:'Manrope',sans-serif;color:#e6edf6;overflow-x:hidden}
+h1,h2,h3,h4,.font-display{font-family:'Sora',sans-serif}
+.aurora{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(60rem 40rem at 75% -10%,rgba(56,189,248,.16),transparent 60%),radial-gradient(50rem 40rem at 10% 10%,rgba(45,212,191,.12),transparent 55%),radial-gradient(70rem 50rem at 50% 120%,rgba(59,130,246,.10),transparent 60%)}
+.grid-overlay{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.35;background-image:linear-gradient(to right,rgba(148,163,184,.045) 1px,transparent 1px),linear-gradient(to bottom,rgba(148,163,184,.045) 1px,transparent 1px);background-size:64px 64px;-webkit-mask-image:radial-gradient(circle at 50% 20%,black,transparent 75%)}
+.glass{background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.015));border:1px solid rgba(148,163,184,.12);backdrop-filter:blur(14px)}
+.glass-strong{background:linear-gradient(180deg,rgba(13,20,38,.85),rgba(7,11,22,.85));border:1px solid rgba(148,163,184,.12);backdrop-filter:blur(18px)}
+.grad-text{background:linear-gradient(92deg,#7dd3fc,var(--a) 60%,var(--p));-webkit-background-clip:text;background-clip:text;color:transparent}
+.btn-grad{background:linear-gradient(92deg,var(--p),var(--a))}
+.btn-grad:hover{box-shadow:0 12px 40px -10px rgba(45,212,191,.6);transform:translateY(-2px)}
+.float-tag{position:absolute;z-index:5;white-space:nowrap;padding:.5rem .85rem;border-radius:999px;font-size:.8rem;font-weight:600;background:rgba(10,16,32,.7);border:1px solid rgba(148,163,184,.16);backdrop-filter:blur(8px);color:#cbd5e1;box-shadow:0 8px 30px -12px rgba(0,0,0,.7);animation:floaty var(--dur,7s) ease-in-out var(--delay,0s) infinite;transition:transform .25s,box-shadow .25s,border-color .25s,color .25s}
+.float-tag i{color:var(--a);margin-right:.4rem}
+.float-tag:hover{color:#fff;border-color:rgba(45,212,191,.6);box-shadow:0 0 0 1px rgba(45,212,191,.4),0 14px 40px -12px rgba(45,212,191,.6);transform:scale(1.08)}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+.avatar-ring{position:relative}
+.avatar-ring::before{content:"";position:absolute;inset:-10px;border-radius:999px;background:conic-gradient(from 0deg,var(--p),var(--a),#3b82f6,var(--p));filter:blur(6px);opacity:.65;z-index:0;animation:spin 8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.marquee{display:flex;gap:3rem;width:max-content;animation:scroll 28s linear infinite}.marquee:hover{animation-play-state:paused}
+@keyframes scroll{to{transform:translateX(-50%)}}
+#glow{position:fixed;width:480px;height:480px;border-radius:999px;z-index:1;pointer-events:none;background:radial-gradient(circle,rgba(45,212,191,.10),transparent 60%);transform:translate(-50%,-50%)}
+#loader{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:#05080f;transition:opacity .6s,visibility .6s}
+.loader-ring{width:46px;height:46px;border-radius:999px;border:3px solid rgba(148,163,184,.2);border-top-color:var(--a);animation:spin .8s linear infinite}
+.timeline-dot{box-shadow:0 0 0 6px rgba(45,212,191,.12)}
+.reveal-card{transition:transform .3s,border-color .3s,box-shadow .3s}
+.reveal-card:hover{transform:translateY(-6px);border-color:rgba(45,212,191,.35);box-shadow:0 24px 60px -28px rgba(45,212,191,.45)}
+.proj-card:hover .proj-shot{transform:scale(1.04)}
+.proj-shot{transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+::selection{background:rgba(45,212,191,.3)}
+.nav-link::after{content:"";position:absolute;left:0;bottom:-4px;height:2px;width:0;background:linear-gradient(90deg,var(--p),var(--a));transition:width .25s}
+.nav-link{position:relative}.nav-link:hover::after{width:100%}
+input,textarea{color:#e6edf6}
+</style>
+</head>
+<body class="relative font-body antialiased">
+<div id="loader"><div class="loader-ring"></div></div>
+<div class="aurora"></div><div class="grid-overlay"></div><div id="glow"></div>
+<canvas id="particles" class="fixed inset-0 z-0 pointer-events-none"></canvas>
+
+{% block content %}{% endblock %}
+
+<button id="toTop" class="fixed bottom-6 right-6 z-50 w-11 h-11 rounded-xl btn-grad text-ink-950 grid place-items-center opacity-0 translate-y-3 transition" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
+
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/typed.js@2.1.0/dist/typed.umd.js"></script>
+<script>
+window.addEventListener('load',()=>{const l=document.getElementById('loader');setTimeout(()=>{l.style.opacity=0;l.style.visibility='hidden'},500)});
+AOS.init({duration:700,easing:'ease-out-cubic',once:true,offset:60});
+{% block typed %}{% endblock %}
+const mb=document.getElementById('menuBtn'),mm=document.getElementById('mobileMenu');
+if(mb){mb.addEventListener('click',()=>mm.classList.toggle('hidden'));mm.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>mm.classList.add('hidden')))}
+const glow=document.getElementById('glow');addEventListener('mousemove',e=>{glow.style.left=e.clientX+'px';glow.style.top=e.clientY+'px'});
+document.querySelectorAll('.count').forEach(el=>{const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){const t=parseFloat(el.dataset.target),d=t%1!==0?1:0;let c=0,s=t/40;(function tick(){c+=s;if(c<t){el.textContent=c.toFixed(d);requestAnimationFrame(tick)}else el.textContent=t.toFixed(d)})();io.unobserve(el)}}),{threshold:.6});io.observe(el)});
+const tt=document.getElementById('toTop');addEventListener('scroll',()=>{const s=scrollY>500;tt.style.opacity=s?1:0;tt.style.transform=s?'translateY(0)':'translateY(12px)'});
+tt.addEventListener('click',()=>scrollTo({top:0,behavior:'smooth'}));
+// particles
+const cv=document.getElementById('particles'),cx=cv.getContext('2d');let W,H,ps;
+const rz=()=>{W=cv.width=innerWidth;H=cv.height=innerHeight;ps=Array.from({length:Math.min(70,Math.floor(W/22))},()=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35,r:Math.random()*1.6+.4}))};
+rz();addEventListener('resize',rz);
+(function draw(){cx.clearRect(0,0,W,H);ps.forEach(p=>{p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;cx.beginPath();cx.arc(p.x,p.y,p.r,0,7);cx.fillStyle='rgba(45,212,191,.5)';cx.fill()});for(let i=0;i<ps.length;i++)for(let j=i+1;j<ps.length;j++){const a=ps[i],b=ps[j],d=Math.hypot(a.x-b.x,a.y-b.y);if(d<120){cx.beginPath();cx.moveTo(a.x,a.y);cx.lineTo(b.x,b.y);cx.strokeStyle=`rgba(56,189,248,${.12*(1-d/120)})`;cx.stroke()}}requestAnimationFrame(draw)})();
+{% block extra_js %}{% endblock %}
+</script>
+</body>
+</html>

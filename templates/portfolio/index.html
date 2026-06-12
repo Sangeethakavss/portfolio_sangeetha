@@ -1,0 +1,314 @@
+{% extends "base.html" %}
+{% block content %}
+
+<!-- NAV -->
+<header class="fixed top-0 inset-x-0 z-50">
+  <nav class="mx-auto max-w-7xl px-5 mt-3">
+    <div class="glass-strong rounded-2xl px-4 sm:px-6 h-16 flex items-center justify-between">
+      <a href="#home" class="flex items-center gap-3">
+        <span class="grid place-items-center w-9 h-9 rounded-xl btn-grad text-ink-950 font-display font-extrabold text-sm">{{ site.brand_initials }}</span>
+        <span class="font-display font-semibold tracking-tight">{{ site.brand_name }}</span>
+      </a>
+      <ul class="hidden md:flex items-center gap-8 text-sm text-slate-300">
+        <li><a class="nav-link hover:text-white transition" href="#about">About</a></li>
+        <li><a class="nav-link hover:text-white transition" href="#experience">Experience</a></li>
+        <li><a class="nav-link hover:text-white transition" href="#skills">Skills</a></li>
+        <li><a class="nav-link hover:text-white transition" href="#projects">Projects</a></li>
+        <li><a class="nav-link hover:text-white transition" href="#recognition">Achievements</a></li>
+        <li><a class="nav-link hover:text-white transition" href="#contact">Contact</a></li>
+      </ul>
+      <div class="flex items-center gap-3">
+        <a href="#contact" class="btn-grad text-ink-950 font-semibold text-sm px-4 py-2 rounded-xl transition hidden sm:inline-block">Hire Me</a>
+        <button id="menuBtn" class="md:hidden w-10 h-10 grid place-items-center glass rounded-xl"><i class="fa-solid fa-bars"></i></button>
+      </div>
+    </div>
+    <div id="mobileMenu" class="md:hidden hidden glass-strong rounded-2xl mt-2 p-3 text-slate-200">
+      <a class="block px-3 py-2 rounded-lg hover:bg-white/5" href="#about">About</a>
+      <a class="block px-3 py-2 rounded-lg hover:bg-white/5" href="#experience">Experience</a>
+      <a class="block px-3 py-2 rounded-lg hover:bg-white/5" href="#skills">Skills</a>
+      <a class="block px-3 py-2 rounded-lg hover:bg-white/5" href="#projects">Projects</a>
+      <a class="block px-3 py-2 rounded-lg hover:bg-white/5" href="#recognition">Achievements</a>
+      <a class="block px-3 py-2 rounded-lg hover:bg-white/5" href="#contact">Contact</a>
+    </div>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section id="home" class="relative z-10 min-h-screen flex items-center pt-28 pb-16">
+  <div class="mx-auto max-w-5xl px-5 w-full text-center">
+    <div class="pointer-events-none">
+      {% for kw, pos in keyword_items %}
+      <span class="float-tag pointer-events-auto" style="{{ pos }}"><i class="{{ kw.icon }}"></i>{{ kw.text }}</span>
+      {% endfor %}
+    </div>
+
+    {% if profile.is_available %}
+    <div data-aos="fade-down" class="inline-flex items-center gap-2 glass rounded-full px-4 py-1.5 text-xs text-emerald-300 mb-8">
+      <span class="relative flex h-2 w-2"><span class="animate-ping absolute h-2 w-2 rounded-full bg-emerald-400 opacity-75"></span><span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-400"></span></span>
+      {{ profile.available_text }}
+    </div>
+    {% endif %}
+
+    <div data-aos="zoom-in" class="flex justify-center mb-7">
+      <div class="avatar-ring">
+        <div class="relative z-10 w-28 h-28 rounded-full overflow-hidden border border-white/10 bg-gradient-to-br from-ink-800 to-ink-900 grid place-items-center">
+          {% if profile.profile_image %}<img src="{{ profile.profile_image.url }}" alt="{{ profile.name }}" class="w-full h-full object-cover">
+          {% else %}<span class="font-display text-3xl font-bold grad-text">{{ site.brand_initials }}</span>{% endif %}
+        </div>
+        <span class="absolute z-20 bottom-1 right-1 w-5 h-5 rounded-full bg-emerald-400 border-2 border-ink-950"></span>
+      </div>
+    </div>
+
+    <p data-aos="fade-up" class="text-slate-400 mb-2">{{ profile.greeting }}</p>
+    <h1 data-aos="fade-up" data-aos-delay="80" class="font-display text-5xl sm:text-7xl font-extrabold tracking-tight">{{ profile.name }}</h1>
+    <p data-aos="fade-up" data-aos-delay="140" class="mt-3 text-xl sm:text-2xl font-semibold grad-text">{{ profile.designation }}</p>
+    <p data-aos="fade-up" data-aos-delay="180" class="mt-2 text-base text-slate-300 h-6"><span id="typed"></span></p>
+    <p data-aos="fade-up" data-aos-delay="220" class="mx-auto mt-6 max-w-xl text-slate-400 leading-relaxed">{{ profile.tagline }}</p>
+
+    <div data-aos="fade-up" data-aos-delay="260" class="mt-9 flex flex-wrap items-center justify-center gap-4">
+      <a href="{% if profile.resume %}{{ profile.resume.url }}{% else %}#{% endif %}" class="btn-grad text-ink-950 font-semibold px-6 py-3 rounded-xl transition flex items-center gap-2"><i class="fa-solid fa-download"></i> Download Resume</a>
+      <a href="#contact" class="glass hover:border-accent-teal/50 px-6 py-3 rounded-xl transition flex items-center gap-2 text-slate-200"><i class="fa-regular fa-paper-plane"></i> Contact Me</a>
+    </div>
+
+    <div data-aos="fade-up" data-aos-delay="300" class="mt-8 flex items-center justify-center gap-5 text-slate-400">
+      {% if profile.github_url %}<a href="{{ profile.github_url }}" class="hover:text-accent-teal transition text-lg"><i class="fa-brands fa-github"></i></a>{% endif %}
+      {% if profile.linkedin_url %}<a href="{{ profile.linkedin_url }}" class="hover:text-accent-teal transition text-lg"><i class="fa-brands fa-linkedin"></i></a>{% endif %}
+      <a href="mailto:{{ profile.email }}" class="hover:text-accent-teal transition text-lg"><i class="fa-regular fa-envelope"></i></a>
+      {% if profile.leetcode_url %}<a href="{{ profile.leetcode_url }}" class="hover:text-accent-teal transition text-lg"><i class="fa-solid fa-code"></i></a>{% endif %}
+    </div>
+
+    <div data-aos="fade-up" data-aos-delay="340" class="mt-12 flex items-center justify-center gap-10 sm:gap-16">
+      {% for s in stats %}
+      <div><div class="font-display text-3xl font-bold grad-text"><span class="count" data-target="{{ s.value }}">0</span>{{ s.suffix }}</div><div class="text-xs text-slate-400 mt-1">{{ s.label }}</div></div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="relative z-10 py-24">
+  <div class="mx-auto max-w-7xl px-5">
+    <p data-aos="fade-up" class="text-accent-teal font-semibold text-sm tracking-wide flex items-center gap-2"><span class="h-px w-6 bg-accent-teal/60"></span>About Me</p>
+    <div class="grid lg:grid-cols-2 gap-12 mt-6 items-start">
+      <div data-aos="fade-up">
+        <h2 class="font-display text-4xl font-bold mb-6">Crafting Backend Excellence</h2>
+        <p class="text-slate-400 leading-relaxed mb-4">{{ profile.bio }}</p>
+        <p class="text-slate-400 leading-relaxed mb-6">{{ profile.bio_secondary }}</p>
+        <div class="flex flex-wrap gap-3">
+          <span class="glass rounded-full px-4 py-2 text-sm text-slate-200"><i class="fa-solid fa-location-dot text-accent-teal mr-2"></i>{{ profile.location }}</span>
+          <span class="glass rounded-full px-4 py-2 text-sm text-slate-200"><i class="fa-solid fa-briefcase text-accent-teal mr-2"></i>{{ profile.work_status }}</span>
+        </div>
+      </div>
+      <div data-aos="fade-up" data-aos-delay="120" class="grid sm:grid-cols-2 gap-4">
+        {% for c in about_cards %}
+        <div class="glass reveal-card rounded-2xl p-5">
+          <div class="w-10 h-10 rounded-xl glass grid place-items-center text-accent-teal mb-3"><i class="{{ c.icon }}"></i></div>
+          <h3 class="font-display font-semibold mb-1">{{ c.title }}</h3>
+          <p class="text-sm text-slate-400">{{ c.description }}</p>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience" class="relative z-10 py-24">
+  <div class="mx-auto max-w-7xl px-5">
+    <p data-aos="fade-up" class="text-accent-teal font-semibold text-sm tracking-wide flex items-center gap-2"><span class="h-px w-6 bg-accent-teal/60"></span>Experience</p>
+    <h2 data-aos="fade-up" class="font-display text-4xl font-bold mt-4 mb-12">Professional Journey</h2>
+    <div class="relative pl-8 sm:pl-10">
+      <div class="absolute left-2 sm:left-3 top-2 bottom-2 w-px bg-gradient-to-b from-accent-teal/60 via-accent-sky/30 to-transparent"></div>
+      {% for exp in experiences %}
+      <div data-aos="fade-up" class="relative mb-6">
+        <span class="timeline-dot absolute -left-[26px] sm:-left-[30px] top-2 w-3 h-3 rounded-full bg-accent-teal"></span>
+        <div class="glass reveal-card rounded-2xl p-6 sm:p-8">
+          <div class="flex flex-wrap items-start justify-between gap-4">
+            <div class="flex items-center gap-4">
+              <span class="grid place-items-center w-12 h-12 rounded-xl glass font-display font-bold text-accent-teal">{{ exp.company_initials }}</span>
+              <div><h3 class="font-display text-lg font-semibold">{{ exp.company }}</h3><p class="text-accent-sky text-sm">{{ exp.role }}</p></div>
+            </div>
+            <span class="glass rounded-full px-3 py-1.5 text-xs text-slate-300"><i class="fa-regular fa-calendar mr-1"></i>{{ exp.duration }}</span>
+          </div>
+          <div class="grid sm:grid-cols-2 gap-3 mt-6">
+            {% for h in exp.highlights.all %}
+            <div class="flex gap-3 text-sm text-slate-300"><i class="fa-solid fa-circle-check text-accent-teal mt-1"></i>{{ h.text }}</div>
+            {% endfor %}
+          </div>
+          <div class="flex flex-wrap gap-2 mt-6">
+            {% for t in exp.tech_list %}<span class="text-xs glass rounded-md px-2.5 py-1 text-slate-300">{{ t }}</span>{% endfor %}
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" class="relative z-10 py-24">
+  <div class="mx-auto max-w-7xl px-5">
+    <p data-aos="fade-up" class="text-accent-teal font-semibold text-sm tracking-wide flex items-center gap-2"><span class="h-px w-6 bg-accent-teal/60"></span>Skills</p>
+    <h2 data-aos="fade-up" class="font-display text-4xl font-bold mt-4">Technical Expertise</h2>
+    <p data-aos="fade-up" class="text-slate-400 mt-2 max-w-xl">A comprehensive toolkit built through real-world enterprise projects and continuous learning.</p>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-4 mt-10">
+      {% for cat in skill_categories %}
+      <div data-aos="fade-up" data-aos-delay="{{ forloop.counter0|add:forloop.counter0 }}0" class="glass reveal-card rounded-2xl p-5">
+        <div class="flex items-center gap-2 mb-4"><i class="{{ cat.icon }} text-accent-teal"></i><h3 class="font-display font-semibold">{{ cat.name }}</h3></div>
+        <ul class="space-y-2 text-sm text-slate-300">
+          {% for s in cat.skills.all %}<li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-accent-teal"></span>{{ s.name }}</li>{% endfor %}
+        </ul>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" class="relative z-10 py-24">
+  <div class="mx-auto max-w-7xl px-5">
+    <p data-aos="fade-up" class="text-accent-teal font-semibold text-sm tracking-wide flex items-center gap-2"><span class="h-px w-6 bg-accent-teal/60"></span>Projects</p>
+    <h2 data-aos="fade-up" class="font-display text-4xl font-bold mt-4">Featured Work</h2>
+    <p data-aos="fade-up" class="text-slate-400 mt-2 max-w-xl">Enterprise-grade projects built with scalability, security, and performance in mind.</p>
+    <div class="space-y-8 mt-10">
+      {% for p in projects %}
+      <div data-aos="fade-up" class="proj-card glass reveal-card rounded-3xl p-5 sm:p-7 grid lg:grid-cols-2 gap-7 items-center">
+        <div class="rounded-2xl overflow-hidden border border-white/10 bg-ink-900 {% if forloop.counter|divisibleby:2 %}lg:order-2{% endif %}">
+          {% if p.image %}
+          <img src="{{ p.image.url }}" alt="{{ p.title }}" class="proj-shot w-full block">
+          {% else %}
+          <div class="proj-shot w-full aspect-video grid place-items-center bg-gradient-to-br from-ink-850 to-ink-900">
+            <i class="fa-solid fa-window-maximize text-5xl text-accent-teal/30"></i>
+          </div>
+          {% endif %}
+        </div>
+        <div class="{% if forloop.counter|divisibleby:2 %}lg:order-1{% endif %}">
+          {% if p.category_label %}<span class="text-xs glass rounded-full px-3 py-1 text-accent-teal">{{ p.category_label }}</span>{% endif %}
+          <h3 class="font-display text-2xl font-bold mt-3">{{ p.title }}</h3>
+          <p class="text-slate-400 mt-2">{{ p.description }}</p>
+          <div class="grid sm:grid-cols-2 gap-2 mt-4 text-sm text-slate-300">
+            {% for f in p.features.all %}<span><i class="fa-solid fa-circle-check text-accent-teal mr-2"></i>{{ f.text }}</span>{% endfor %}
+          </div>
+          <div class="flex flex-wrap gap-2 mt-4">
+            {% for t in p.tech_list %}<span class="text-xs glass rounded-md px-2.5 py-1 text-slate-300">{{ t }}</span>{% endfor %}
+          </div>
+          <div class="flex gap-3 mt-5">
+            {% if p.live_url %}<a href="{{ p.live_url }}" class="btn-grad text-ink-950 font-semibold text-sm px-4 py-2 rounded-xl transition flex items-center gap-2"><i class="fa-solid fa-arrow-up-right-from-square"></i> View Project</a>{% endif %}
+            {% if p.github_url %}<a href="{{ p.github_url }}" class="glass hover:border-accent-teal/50 text-sm px-4 py-2 rounded-xl transition flex items-center gap-2 text-slate-200"><i class="fa-brands fa-github"></i> GitHub</a>{% endif %}
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- RECOGNITION -->
+<section id="recognition" class="relative z-10 py-24">
+  <div class="mx-auto max-w-7xl px-5">
+    <p data-aos="fade-up" class="text-accent-teal font-semibold text-sm tracking-wide flex items-center gap-2"><span class="h-px w-6 bg-accent-teal/60"></span>Recognition</p>
+    <h2 data-aos="fade-up" class="font-display text-4xl font-bold mt-4 mb-10">Achievements &amp; Certifications</h2>
+    <div class="grid md:grid-cols-2 gap-4">
+      {% for a in achievements %}
+      <div data-aos="fade-up" data-aos-delay="{{ forloop.counter0 }}00" class="glass reveal-card rounded-2xl p-6 flex gap-4">
+        <div class="w-12 h-12 rounded-xl glass grid place-items-center text-xl shrink-0" style="color:{{ a.color }}"><i class="{{ a.icon }}"></i></div>
+        <div>
+          {% if a.date_label %}<p class="text-xs mb-1" style="color:{{ a.color }}">{{ a.date_label }}</p>{% endif %}
+          <h3 class="font-display font-semibold">{{ a.title }}</h3>
+          <p class="text-sm text-slate-400 mt-1">{{ a.description }}</p>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    <div class="grid sm:grid-cols-3 gap-4 mt-4">
+      {% for c in certifications %}
+      <div data-aos="fade-up" data-aos-delay="{{ forloop.counter0 }}00" class="glass reveal-card rounded-2xl p-5 flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl glass grid place-items-center text-accent-teal"><i class="{{ c.icon }}"></i></div>
+        <div><h4 class="font-display font-semibold text-sm">{{ c.title }}</h4><p class="text-xs text-slate-400">{{ c.organization }}</p></div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION + CONTACT -->
+<section id="contact" class="relative z-10 py-24">
+  <div class="mx-auto max-w-7xl px-5 grid lg:grid-cols-2 gap-12">
+    <div>
+      <p data-aos="fade-up" class="text-accent-teal font-semibold text-sm tracking-wide flex items-center gap-2"><span class="h-px w-6 bg-accent-teal/60"></span>Education</p>
+      <h2 data-aos="fade-up" class="font-display text-4xl font-bold mt-4 mb-8">Academic Background</h2>
+      {% for e in education %}
+      <div data-aos="fade-up" class="glass reveal-card rounded-2xl p-6 flex gap-4 mb-4">
+        <div class="w-12 h-12 rounded-xl btn-grad grid place-items-center text-ink-950 font-display font-bold shrink-0">{{ e.institution_initials }}</div>
+        <div>
+          <h3 class="font-display font-semibold">{{ e.institution }}</h3>
+          <p class="text-accent-sky text-sm">{{ e.degree }}</p>
+          <div class="flex gap-4 mt-2 text-xs text-slate-400">
+            {% if e.cgpa %}<span><i class="fa-solid fa-star text-amber-300 mr-1"></i>CGPA {{ e.cgpa }}</span>{% endif %}
+            {% if e.year %}<span><i class="fa-solid fa-graduation-cap text-accent-teal mr-1"></i>{{ e.year }}</span>{% endif %}
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+
+    <div>
+      <p data-aos="fade-up" class="text-accent-teal font-semibold text-sm tracking-wide flex items-center gap-2"><span class="h-px w-6 bg-accent-teal/60"></span>Contact</p>
+      <h2 data-aos="fade-up" class="font-display text-4xl font-bold mt-4 mb-8">Let's Connect</h2>
+      <div data-aos="fade-up" class="space-y-3">
+        <a href="mailto:{{ profile.email }}" class="glass reveal-card rounded-xl p-4 flex items-center gap-3"><div class="w-10 h-10 rounded-lg glass grid place-items-center text-accent-teal"><i class="fa-regular fa-envelope"></i></div><div><p class="text-xs text-slate-400">Email</p><p class="text-sm">{{ profile.email }}</p></div></a>
+        {% if profile.phone %}<a href="tel:{{ profile.phone }}" class="glass reveal-card rounded-xl p-4 flex items-center gap-3"><div class="w-10 h-10 rounded-lg glass grid place-items-center text-accent-teal"><i class="fa-solid fa-phone"></i></div><div><p class="text-xs text-slate-400">Phone</p><p class="text-sm">{{ profile.phone }}</p></div></a>{% endif %}
+        {% if profile.linkedin_url %}<a href="{{ profile.linkedin_url }}" class="glass reveal-card rounded-xl p-4 flex items-center gap-3"><div class="w-10 h-10 rounded-lg glass grid place-items-center text-accent-teal"><i class="fa-brands fa-linkedin"></i></div><div><p class="text-xs text-slate-400">LinkedIn</p><p class="text-sm">{{ profile.linkedin_url }}</p></div></a>{% endif %}
+        {% if profile.github_url %}<a href="{{ profile.github_url }}" class="glass reveal-card rounded-xl p-4 flex items-center gap-3"><div class="w-10 h-10 rounded-lg glass grid place-items-center text-accent-teal"><i class="fa-brands fa-github"></i></div><div><p class="text-xs text-slate-400">GitHub</p><p class="text-sm">{{ profile.github_url }}</p></div></a>{% endif %}
+      </div>
+
+      <form id="contactForm" class="glass-strong rounded-2xl p-6 mt-5" data-aos="fade-up">
+        {% csrf_token %}
+        <p class="font-display font-semibold mb-4">Send a Message</p>
+        <div class="grid sm:grid-cols-2 gap-3">
+          <input required name="name" placeholder="Your Name" class="bg-ink-900/60 border border-white/10 rounded-xl px-4 py-3 text-sm outline-none focus:border-accent-teal/60 transition">
+          <input required type="email" name="email" placeholder="Email" class="bg-ink-900/60 border border-white/10 rounded-xl px-4 py-3 text-sm outline-none focus:border-accent-teal/60 transition">
+        </div>
+        <input name="subject" placeholder="Subject" class="w-full mt-3 bg-ink-900/60 border border-white/10 rounded-xl px-4 py-3 text-sm outline-none focus:border-accent-teal/60 transition">
+        <textarea required name="message" rows="4" placeholder="Your message..." class="w-full mt-3 bg-ink-900/60 border border-white/10 rounded-xl px-4 py-3 text-sm outline-none focus:border-accent-teal/60 transition"></textarea>
+        <button class="btn-grad w-full mt-4 text-ink-950 font-semibold py-3 rounded-xl transition flex items-center justify-center gap-2"><i class="fa-regular fa-paper-plane"></i> Send Message</button>
+        <p id="formMsg" class="text-emerald-300 text-sm text-center mt-3 hidden"></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="relative z-10 border-t border-white/5 py-8">
+  <div class="mx-auto max-w-7xl px-5 flex flex-col sm:flex-row items-center justify-between gap-4">
+    <p class="text-sm text-slate-500">Designed &amp; Developed by <span class="grad-text font-semibold">{{ site.brand_name }}</span> · <span class="text-slate-600">&copy; {% now "Y" %} {{ site.footer_text }}</span></p>
+    <div class="flex items-center gap-4 text-slate-500">
+      {% if profile.github_url %}<a href="{{ profile.github_url }}" class="hover:text-accent-teal transition"><i class="fa-brands fa-github"></i></a>{% endif %}
+      {% if profile.linkedin_url %}<a href="{{ profile.linkedin_url }}" class="hover:text-accent-teal transition"><i class="fa-brands fa-linkedin"></i></a>{% endif %}
+      {% if profile.twitter_url %}<a href="{{ profile.twitter_url }}" class="hover:text-accent-teal transition"><i class="fa-brands fa-twitter"></i></a>{% endif %}
+      <a href="mailto:{{ profile.email }}" class="hover:text-accent-teal transition"><i class="fa-regular fa-envelope"></i></a>
+    </div>
+  </div>
+</footer>
+{% endblock %}
+
+{% block typed %}
+new Typed('#typed',{strings:[{% for r in roles %}'{{ r.text|escapejs }}'{% if not forloop.last %},{% endif %}{% endfor %}],typeSpeed:55,backSpeed:30,backDelay:1400,loop:true});
+{% endblock %}
+
+{% block extra_js %}
+const form=document.getElementById('contactForm');
+form.addEventListener('submit',async e=>{
+  e.preventDefault();
+  const msg=document.getElementById('formMsg');
+  const data=new FormData(form);
+  try{
+    const r=await fetch("{% url 'portfolio:contact_submit' %}",{method:'POST',body:data,headers:{'X-Requested-With':'XMLHttpRequest'}});
+    const j=await r.json();
+    msg.classList.remove('hidden');
+    if(j.ok){msg.className='text-emerald-300 text-sm text-center mt-3';msg.innerHTML='<i class="fa-solid fa-circle-check mr-1"></i> '+j.message;form.reset();}
+    else{msg.className='text-rose-300 text-sm text-center mt-3';msg.textContent='Please check your details and try again.';}
+  }catch(err){msg.classList.remove('hidden');msg.className='text-rose-300 text-sm text-center mt-3';msg.textContent='Something went wrong. Please try again.';}
+  setTimeout(()=>msg.classList.add('hidden'),5000);
+});
+{% endblock %}
